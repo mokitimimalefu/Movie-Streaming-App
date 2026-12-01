@@ -11,10 +11,9 @@ import javafx.scene.text.FontWeight;
 
 public class IconButton extends HBox {
 
-    // =====================================================
-    // 1. NORMAL VERSION - Dark pill, used in VideoPlayer
+
     //    PLAY / PAUSE / CLOSE at the bottom
-    // =====================================================
+
     public IconButton(String iconPath, String text) {
         this.setAlignment(Pos.CENTER);
         this.setSpacing(8);
@@ -42,11 +41,8 @@ public class IconButton extends HBox {
         this.setOnMouseExited(e -> this.setStyle("-fx-background-color: #2a2a2a; -fx-background-radius: 20;"));
     }
 
-    // =====================================================
-    // 2. SMALL VERSION - White pill, used in FeaturedMovies
-    //    Small ▶ Watch button on top 2 movies, on the LEFT
-    //    Usage: new IconButton("/com/evc/images/icons/play.png", "Watch", true)
-    // =====================================================
+    
+    // 2. Iconbutton
     public IconButton(String iconPath, String text, boolean isSmall) {
         this.setAlignment(Pos.CENTER);
         this.setSpacing(6);

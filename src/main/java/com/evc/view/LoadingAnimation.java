@@ -27,7 +27,8 @@ public class LoadingAnimation extends StackPane {
         spinner.setStroke(Color.web("#e50914"));
         spinner.setStrokeWidth(6);
         spinner.setStrokeLineCap(javafx.scene.shape.StrokeLineCap.ROUND);
-
+        
+        // Create a rotation animation for the spinner
         RotateTransition rotate = new RotateTransition(Duration.millis(900), spinner);
         rotate.setByAngle(360);
         rotate.setCycleCount(Animation.INDEFINITE);

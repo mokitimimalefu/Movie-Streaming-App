@@ -4,10 +4,10 @@ import com.evc.model.Movie;
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
 import javafx.scene.text.Font;
@@ -86,20 +86,29 @@ public class MovieCard extends VBox {
         title.setMaxHeight(40);
         title.getStyleClass().add("movie-card-title");
 
-        Button saveButton = new Button();
+        // Custom "save" button — HBox + Label (NOT the Button class)
+        HBox saveButton = new HBox();
+        saveButton.setAlignment(Pos.CENTER);
+        saveButton.setCursor(Cursor.HAND);
         saveButton.setMaxWidth(Double.MAX_VALUE);
         saveButton.setPrefHeight(34);
         saveButton.setMinHeight(34);
         saveButton.setMaxHeight(34);
-        saveButton.setStyle("-fx-background-color: #e50914; -fx-text-fill: white; -fx-background-radius: 12;");
-        Runnable updateSaveButton = () -> saveButton.setText(
+        saveButton.setStyle("-fx-background-color: #e50914; -fx-background-radius: 12;");
+
+        Label saveLabel = new Label();
+        saveLabel.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px;");
+        saveButton.getChildren().add(saveLabel);
+
+        Runnable updateSaveButton = () -> saveLabel.setText(
                 isSaved.test(movie) ? "Saved — Remove" : "+ Add to My List");
         updateSaveButton.run();
-        saveButton.setOnAction(event -> {
+
+        saveButton.setOnMouseClicked(event -> {
             onSaveToggled.accept(movie);
             updateSaveButton.run();
+            event.consume();
         });
-        saveButton.setOnMouseClicked(event -> event.consume());
 
         this.getChildren().addAll(imageView, title, saveButton);
 
